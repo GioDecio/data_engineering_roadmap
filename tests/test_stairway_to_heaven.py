@@ -137,12 +137,14 @@ ex12 = Ex12()
 
 
 @pytest.mark.parametrize("method_name", ["encoded_language"])
-@pytest.mark.parametrize("s, exp", par.EX12_PARAMS)
-def test_encoded_language(method_name, s, exp):
-    assert getattr(ex12, method_name)(s) == exp
+@pytest.mark.parametrize("sentence, exp", par.EX12_PARAMS)
+def test_encoded_language(method_name, sentence, exp):
+    assert getattr(ex12, method_name)(sentence) == exp
 
 
-@pytest.mark.parametrize("method_name", ["encoded_language2"])
-@pytest.mark.parametrize("s, exp", par.EX12_PARAMS_2)
-def test_encoded_language2(method_name, s, exp):
-    assert getattr(ex12, method_name)(s) == exp
+@pytest.mark.parametrize(
+    "method_name", ["encoded_language_casing", "encoded_language_general"]
+)
+@pytest.mark.parametrize("sentence, exp", par.EX12_PARAMS_GENERAL)
+def test_encoded_language_general(method_name, sentence, exp):
+    assert getattr(ex12, method_name)(sentence) == exp

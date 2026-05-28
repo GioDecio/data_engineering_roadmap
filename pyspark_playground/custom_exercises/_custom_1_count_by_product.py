@@ -134,4 +134,4 @@ if __name__ == "__main__":
     test_values_rows = test_df.collect()
     test_values = [row["cnt"] for row in test_values_rows]
 
-    print(assert test_values == [3])
+    assert test_values == [3]

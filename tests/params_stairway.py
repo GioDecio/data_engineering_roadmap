@@ -174,9 +174,11 @@ EX12_PARAMS = [
 ]
 
 
-EX12_PARAMS_2 = [
+EX12_PARAMS_GENERAL = [
     pytest.param("Pleased to meet you", "Easedplay otay eetmay ouyay", id="pleased"),
-    pytest.param("Do you speak Pig Latin", "Oday ouyay eakspay Igpay Atinlay", id="pig_latin"),
+    pytest.param(
+        "Do you speak Pig Latin", "Oday ouyay eakspay Igpay Atinlay", id="pig_latin"
+    ),
     pytest.param(
         "Time flies when you are having fun",
         "Imetay iesflay enwhay ouyay areyay avinghay unfay",

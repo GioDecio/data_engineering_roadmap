@@ -31,21 +31,22 @@
 
 class Ex12:
 
-    def _yay(self, s: str) -> str:
+    vowels = frozenset("aeiou")
 
-        vowels = ("a", "e", "i", "o", "u")
+    def _yay(self, word: str) -> str:
 
-        for i, char in enumerate(s):
-            if s[0].lower() not in vowels:
-                if char in vowels:
-                    return s[i:] + s[:i] + "ay"
+        for i, char in enumerate(word):
+            if word[0].lower() not in self.vowels:
+                if char.lower() in self.vowels:
+                    return word[i:] + word[:i] + "ay"
             else:
-                return s + "yay"
+                return word + "yay"
 
-    def _upper_check(self, new_s, _d, word):
+    def _upper_check(self, case_map, word):
+        new_s = ""
         for k, char in enumerate(word):
-            if k in _d:
-                if _d[k]:
+            if k in case_map:
+                if case_map[k]:
                     new_s = new_s + char.upper()
                 else:
                     new_s = new_s + char
@@ -54,57 +55,86 @@ class Ex12:
 
         return new_s
 
-    def encoded_language(self, s: str) -> str:
-        s_list = s.split(" ")
-        for i, word in enumerate(s_list):
-            s_list[i] = self._yay(word)
-        return " ".join(s_list)
+    def encoded_language(self, sentence: str) -> str:
+        words_list = sentence.split(" ")
+        for i, word in enumerate(words_list):
+            words_list[i] = self._yay(word)
+        return " ".join(words_list)
 
-    def encoded_language2(self, s: str) -> str:
+    def encoded_language_casing(self, sentence: str) -> str:
+        words_list = sentence.split(" ")
+        for i, word in enumerate(words_list):
+            words_list[i] = self._yay(word)
+            if word.istitle():
+                words_list[i] = words_list[i].title()
+            elif word.isupper():
+
+                words_list[i] = words_list[i].upper()
+
+        return " ".join(words_list)
+
+    def _upperize(self, case_map, orig_word: str, word):
+        if len(orig_word) == 1:
+            return self._single_len_checker(orig_word, word)
+        else:
+            # check the first character
+            if (
+                orig_word.isupper()
+            ):  # if it is all upper, then make sure the last added letters are upper too
+                return word.upper()
+            else:  # Make the letter upper according to case_map values for a given position
+                return self._upper_check(case_map, word)
+
+    def _single_len_checker(self, orig_word, word):
+        if orig_word.isupper() or orig_word.istitle():
+            return word.title()
+        else:
+            return word
+
+    def _has_vowels(self, word: str):
+        vowels_map = dict.fromkeys(self.vowels, 0)
+        for char in word:
+            if char in self.vowels:
+                vowels_map[char] += 1
+
+        return sum(list(vowels_map.values())) != 0
+
+    def _has_vowels_from_stupid_claude(self, word: str):
+        return any(char in self.vowels for char in word.lower())
+
+    def encoded_language_general(self, sentence: str) -> str:
         """More general approach where not only title or all upper case are
         considered, but also circumstances where the upper case can be in the middle of the
-        word."""
+        word.
+        Example: cIaO should map into iAoCay. The position where the letter was upper case is preserved
+        """
 
-        # TODO Address cases where there is a word made by one capital letter only.
+        words_list = sentence.split(" ")
 
-        s_list = s.split(" ")
+        # loop across each word of the sentence
+        for i, orig_word in enumerate(words_list):
+            # Create a dictionary that keeps track of the index and case of the letter at that index in the original word
+            case_map = {}
 
-        for i, orig_word in enumerate(s_list):  # loop across each word of the sentence
-            _d = {}
+            # loop across each letter in the word
+            for j, char in enumerate(orig_word):
+                case_map[j] = char.isupper()
 
-            for j, char in enumerate(
-                orig_word
-            ):  # loop across each word in the sentence
-                _d[j] = (
-                    char.isupper()
-                )  # Create a dictionary that keeps track of the index and case of the letter at that index in the original word
+            # #apply the original transformation, this modifies the original s_list
+            if self._has_vowels(orig_word):
+                words_list[i] = self._yay(orig_word.lower())
 
-            s_list[i] = self._yay(
-                orig_word.lower()
-            )  # #apply the original transformation, this modifies the original s_list
+                # Apply the main logic
+                new_word = self._upperize(case_map, orig_word, words_list[i])
+                words_list[i] = new_word  # Overwrite the new value
 
-            new_word = ""
-            if orig_word[0] not in ["a", "e", "i", "o", "u"]:
-                # check the first character
-                if (
-                    orig_word.isupper()
-                ):  # if it is all upper, then make sure the last three letters are upper too
-                    new_word = s_list[i].upper()
-                else:  # Make the letter upper according to _d values for a given position
-                    new_word = self._upper_check(new_word, _d, s_list[i])
-            else:
-                if orig_word.isupper():
-                    new_word = s_list[i].upper()
-                else:
-                    new_word = self._upper_check(new_word, _d, s_list[i])
-            s_list[i] = new_word  # Overwrite the new value
-
-        return " ".join(s_list)
+        return " ".join(words_list)
 
 
 if __name__ == "__main__":
-    ex = Ex12()
 
-    s = "pErLa"
-    # print(ex.encoded_language(s))
-    print(ex.encoded_language2(s))
+    ex = Ex12()
+    sentence = (
+        "A prr tree whose elEments have at moSt two children is called a BINARY TREE"
+    )
+    print(ex.encoded_language_general(sentence))
