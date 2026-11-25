@@ -121,7 +121,9 @@ class Ex12:
                 case_map[j] = char.isupper()
 
             # #apply the original transformation, this modifies the original s_list
-            if self._has_vowels(orig_word):
+            if self._has_vowels(
+                orig_word
+            ):  # The decision is that if there is a word with no vowles, we do not modify it.
                 words_list[i] = self._yay(orig_word.lower())
 
                 # Apply the main logic
