@@ -22,7 +22,7 @@ such group exists in `pyproject.toml`, so that command fails; plain `uv sync` wo
 
 ```
 context/                   # imported by CLAUDE.md: current_week.md (→ weekly_plans/<monday>.md),
-                           #   teaching_rules.md, repo_guide.md (this file)
+                           #   teaching_rules.md, repo_guide.md (this file); roadmap.md (not imported)
 data_structures_and_algorithms/
   stairway_to_heaven/      # PLAN.md (exercise list + 4-step method, in Italian), problems/_N_name.py
   leet_code/, data_structures/, practice/, book/, exercise_with_ai/

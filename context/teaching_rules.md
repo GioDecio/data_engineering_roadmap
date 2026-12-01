@@ -59,3 +59,14 @@ or `RETURN`, it's code in disguise. Test: can the solution be explained without
 - Flag: mutating the input; modifying a list while iterating it; recomputing
   values in a loop; complex approach before a simple one; moving on before naming
   the pattern; tests that repeat one scenario with different numbers.
+
+### Aptitude quiz (Wed / Sat)
+- Adaface-style reasoning, not code: number series, abstract/visual patterns
+  (drawn as small text grids), logical deduction, word problems, reading a
+  small table. Mix the types; difficulty slowly rising week by week.
+- 10 questions, about 2 minutes each, **one at a time**, multiple choice
+  (A–D). He gives the answer and his reasoning; say right/wrong only after.
+- When wrong: name the trick ("differences of differences", "alternating
+  series", "rotation + colour swap") rather than just giving the answer.
+- End: score out of 10 and which types were missed; log it in the week plan.
+
