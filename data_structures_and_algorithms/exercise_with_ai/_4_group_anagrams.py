@@ -1,0 +1,46 @@
+# Given an array of strings strs, group the anagrams together.
+# You can return the answer in any order.
+
+# An anagram is a word formed by rearranging the letters of another word,
+# using all the original letters exactly once.
+
+# Example 1
+
+# Input:  strs = ["eat", "tea", "tan", "ate", "nat", "bat"]
+# Output: [["bat"], ["nat", "tan"], ["ate", "eat", "tea"]]
+
+# (The order of the groups, and of the words inside a group, does not matter.)
+
+# Example 2
+
+# Input:  strs = [""]
+# Output: [[""]]
+
+# Example 3
+
+# Input:  strs = ["a"]
+# Output: [["a"]]
+
+# Constraints
+# - 1 <= len(strs) <= 10^4
+# - 0 <= len(strs[i]) <= 100
+# - strs[i] contains only lowercase English letters.
+
+
+def group_anagrams(strs: list[str]) -> list[list[str]]:
+
+    _dict = {}
+    for w in strs:
+        right_key = tuple(sorted(w))
+        if right_key in _dict:
+            _dict[right_key].append(w)
+        else:
+            _dict[right_key] = [w]
+
+    return [v for v in _dict.values()]
+
+
+# Log (2026-12-04)
+# Pattern: hash map with a canonical key (group by signature)
+# Mistakes: variable assigned inside the `if` but also used in the `else`
+# Complexity: time O(n * k log k), space O(n * k)
