@@ -1,8 +1,16 @@
 import pytest
-from _1_two_sums import two_sums_with_dict, two_sums_with_set
+from _1_two_sums import (
+    two_sums_dict_redo,
+    two_sums_set_redo,
+    two_sums_with_dict,
+    two_sums_with_set,
+)
 
 
-@pytest.mark.parametrize("func", [two_sums_with_set, two_sums_with_dict])
+@pytest.mark.parametrize(
+    "func",
+    [two_sums_with_set, two_sums_with_dict, two_sums_set_redo, two_sums_dict_redo],
+)
 @pytest.mark.parametrize(
     "nums, target, expected",
     [

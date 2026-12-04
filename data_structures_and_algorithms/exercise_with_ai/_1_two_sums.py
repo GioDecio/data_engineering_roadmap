@@ -21,7 +21,7 @@ def two_sums_with_set(nums: list[int], target: int) -> list:
             seen.add(n)
 
 
-print(two_sums_with_set([3, 3], 6))
+# print(two_sums_with_set([3, 3], 6))
 
 
 def two_sums_with_dict(nums: list[int], target: int) -> list:
@@ -43,3 +43,28 @@ def two_sums_with_dict(nums: list[int], target: int) -> list:
 # | find the second index      | once        | nums.index(diff): O(n)    | seen[diff]: O(1)     |
 # | Total time                 |             | O(n) (about two passes)   | O(n) (one pass)      |
 # | Space                      |             | O(n)                      | O(n)                 |
+
+
+def two_sums_set_redo(nums: list, target: int):
+
+    seen = set()
+    for i, n in enumerate(nums):
+        diff = target - n
+        if diff in seen:
+            return [i, nums.index(diff)]
+        else:
+            seen.add(n)
+
+
+def two_sums_dict_redo(nums: list, target: int):
+
+    seen = {}
+    for i, n in enumerate(nums):
+        diff = target - n
+        if diff in seen:
+            return [i, seen[diff]]
+        else:
+            seen[n] = i
+
+
+print(two_sums_dict_redo([3, 3], 6))
