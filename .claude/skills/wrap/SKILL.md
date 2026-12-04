@@ -32,8 +32,10 @@ file contents stay in English.
   Use what was said in the session. If pattern or complexity weren't discussed,
   ask him for them: don't invent them. A redo gets a one-line log only if
   something new came up.
-- Quiz day: in the week plan, under the quiz section, add
-  `- <date>: score X/10; missed: <question types>`.
+- Quiz day: save the full quiz in `quizzes/YYYY-MM-DD.md` (questions,
+  his answers, correct answers, the trick for each, score, missed types), like
+  the existing files there, and add one line to the week plan under the quiz
+  section: `- <date>: score X/10; missed: <question types>`, linking the file.
 
 ## 4. Tick the plan
 - In the current week's plan, set today's row to `[x]`.
