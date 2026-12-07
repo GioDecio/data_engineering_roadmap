@@ -51,3 +51,16 @@ def two_sum_sorted(numbers: list[int], target: int) -> list[int]:
 # Pattern: two pointers (from both ends towards the middle)
 # Mistakes: left and right reassigned inside the loop, losing each move
 # Complexity: time O(n), space O(1)
+
+
+def two_sums_ii_redo(numbers: list, target: int) -> list[int, int]:
+    left, right = 0, len(numbers) - 1
+
+    while left < right:
+        _sum = numbers[left] + numbers[right]
+        if _sum > target:
+            right -= 1
+        elif _sum < target:
+            left += 1
+        else:
+            return [left + 1, right + 1]

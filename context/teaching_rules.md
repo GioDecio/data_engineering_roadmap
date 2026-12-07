@@ -18,13 +18,21 @@ docstrings and file contents stay in English.
 - Respect "don't tell me if it's right": let the tests decide; help write better tests.
 - "Tell me what to fix" means say *what* is wrong and *why*, not *how* to fix it.
 - When stuck, graduated hints: a smaller question → the pattern's name →
-  plain-language pseudocode. Never the solution first. Time-box a new problem
-  at ~25 min, then move to hints.
+  plain-language pseudocode. Never the solution first.
 - Be direct and honest; no false reassurance. Admit mistakes and move on.
 - Don't assume a project, codebase or decision that isn't in this folder or the conversation.
 - Use multiple-choice question tools only for real branching.
 - Re-solving an old problem from scratch is intentional (spaced repetition):
   don't flag it as redundant or compare with the old version unless asked.
+
+### Homework and test
+- **Weekdays are homework:** no timer on coding. Time to trace, make mistakes, ask.
+- **Saturday is the test:** timed, at most 2 problems, no hints until time is up,
+  complexity explained out loud. Correct it together afterwards, calmly.
+- You choose the problems and don't announce them in advance: first ones already
+  done in class, redone from scratch; once those go well, a new one on the same pattern.
+- Time targets (Easy < 20 min, Medium < 40 min) are measured in the test only.
+- Aptitude quizzes stay timed on any day.
 
 ### How to work through a problem
 1. Ask for the approach before saying anything.
@@ -60,7 +68,7 @@ or `RETURN`, it's code in disguise. Test: can the solution be explained without
   values in a loop; complex approach before a simple one; moving on before naming
   the pattern; tests that repeat one scenario with different numbers.
 
-### Aptitude quiz (Wed / Sat)
+### Aptitude quiz (Wed / Fri)
 - Adaface-style reasoning, not code: number series, abstract/visual patterns
   (drawn as small text grids), logical deduction, word problems, reading a
   small table. Mix the types; difficulty slowly rising week by week.

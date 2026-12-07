@@ -1,8 +1,8 @@
 import pytest
-from _5_two_sum_ii import two_sum_sorted
+from _5_two_sum_ii import two_sum_sorted, two_sums_ii_redo
 
 
-@pytest.mark.parametrize("func", [two_sum_sorted])
+@pytest.mark.parametrize("func", [two_sum_sorted, two_sums_ii_redo])
 @pytest.mark.parametrize(
     "numbers, target, expected",
     [
