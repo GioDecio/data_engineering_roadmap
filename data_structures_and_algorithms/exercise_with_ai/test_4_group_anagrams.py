@@ -3,7 +3,7 @@ from collections import Counter
 from string import ascii_lowercase
 
 import pytest
-from _4_group_anagrams import group_anagrams
+from _4_group_anagrams import group_anagrams, group_anagrams_redo
 
 
 def normalize(groups):
@@ -11,7 +11,7 @@ def normalize(groups):
     return sorted(sorted(group) for group in groups)
 
 
-@pytest.mark.parametrize("func", [group_anagrams])
+@pytest.mark.parametrize("func", [group_anagrams, group_anagrams_redo])
 @pytest.mark.parametrize(
     "strs, expected",
     [
@@ -22,25 +22,55 @@ def normalize(groups):
         ),
         pytest.param([""], [[""]], id="empty_string"),
         pytest.param(["a"], [["a"]], id="single_word"),
-        pytest.param(["abc", "def", "ghi"], [["abc"], ["def"], ["ghi"]], id="no_anagrams"),
+        pytest.param(
+            ["abc", "def", "ghi"], [["abc"], ["def"], ["ghi"]], id="no_anagrams"
+        ),
         pytest.param(["abc", "cab", "bca"], [["abc", "bca", "cab"]], id="one_group"),
         pytest.param(["ab", "ab", "ba"], [["ab", "ab", "ba"]], id="duplicate_words"),
-        pytest.param(["aab", "abb"], [["aab"], ["abb"]], id="same_letters_different_counts"),
+        pytest.param(
+            ["aab", "abb"], [["aab"], ["abb"]], id="same_letters_different_counts"
+        ),
         pytest.param(["a", "aa", "a"], [["a", "a"], ["aa"]], id="different_lengths"),
         pytest.param(["", "b", ""], [["", ""], ["b"]], id="empty_strings_mixed"),
-        pytest.param(["ab", "ba", "cd", "dc"], [["ab", "ba"], ["cd", "dc"]], id="two_pairs"),
-        pytest.param(["abc", "ab", "a", ""], [["abc"], ["ab"], ["a"], [""]], id="prefixes"),
-        pytest.param(["aaa", "aa", "a"], [["aaa"], ["aa"], ["a"]], id="one_letter_repeated"),
+        pytest.param(
+            ["ab", "ba", "cd", "dc"], [["ab", "ba"], ["cd", "dc"]], id="two_pairs"
+        ),
+        pytest.param(
+            ["abc", "ab", "a", ""], [["abc"], ["ab"], ["a"], [""]], id="prefixes"
+        ),
+        pytest.param(
+            ["aaa", "aa", "a"], [["aaa"], ["aa"], ["a"]], id="one_letter_repeated"
+        ),
         pytest.param(["ad", "bc"], [["ad"], ["bc"]], id="same_letter_sum"),
         pytest.param(["ac", "bb"], [["ac"], ["bb"]], id="same_length_same_sum"),
-        pytest.param(["abb", "aab", "bab", "aba"], [["abb", "bab"], ["aab", "aba"]], id="swapped_counts"),
+        pytest.param(
+            ["abb", "aab", "bab", "aba"],
+            [["abb", "bab"], ["aab", "aba"]],
+            id="swapped_counts",
+        ),
         pytest.param(["abc", "abd"], [["abc"], ["abd"]], id="one_letter_differs"),
-        pytest.param(["listen", "google", "silent", "enlist"], [["listen", "silent", "enlist"], ["google"]], id="real_words"),
+        pytest.param(
+            ["listen", "google", "silent", "enlist"],
+            [["listen", "silent", "enlist"], ["google"]],
+            id="real_words",
+        ),
         pytest.param(["", "", ""], [["", "", ""]], id="only_empty_strings"),
-        pytest.param(["z" * 100, "z" * 99], [["z" * 100], ["z" * 99]], id="max_word_length"),
-        pytest.param(["a" * 50 + "b" * 50, "ab" * 50], [["a" * 50 + "b" * 50, "ab" * 50]], id="long_anagrams"),
-        pytest.param(list(ascii_lowercase), [[c] for c in ascii_lowercase], id="whole_alphabet"),
-        pytest.param(["abc", "acb", "bac", "bca", "cab", "cba"], [["abc", "acb", "bac", "bca", "cab", "cba"]], id="all_permutations"),
+        pytest.param(
+            ["z" * 100, "z" * 99], [["z" * 100], ["z" * 99]], id="max_word_length"
+        ),
+        pytest.param(
+            ["a" * 50 + "b" * 50, "ab" * 50],
+            [["a" * 50 + "b" * 50, "ab" * 50]],
+            id="long_anagrams",
+        ),
+        pytest.param(
+            list(ascii_lowercase), [[c] for c in ascii_lowercase], id="whole_alphabet"
+        ),
+        pytest.param(
+            ["abc", "acb", "bac", "bca", "cab", "cba"],
+            [["abc", "acb", "bac", "bca", "cab", "cba"]],
+            id="all_permutations",
+        ),
         pytest.param(["a"] * 10_000, [["a"] * 10_000], id="max_list_length"),
     ],
 )

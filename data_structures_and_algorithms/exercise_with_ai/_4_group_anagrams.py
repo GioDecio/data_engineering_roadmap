@@ -44,3 +44,19 @@ def group_anagrams(strs: list[str]) -> list[list[str]]:
 # Pattern: hash map with a canonical key (group by signature)
 # Mistakes: variable assigned inside the `if` but also used in the `else`
 # Complexity: time O(n * k log k), space O(n * k)
+
+
+def group_anagrams_redo(strs: list[str]) -> list[list[str]]:
+
+    _dict = {}
+    for word in strs:
+        group = tuple(sorted(word))
+        if group in _dict:
+            _dict[group].append(word)
+        else:
+            _dict[group] = [word]
+
+    return [v for v in _dict.values()]
+
+
+# Redo (2026-12-08): `set` loses the letter counts, so it can't be the key
