@@ -3,7 +3,11 @@ from collections import Counter
 from string import ascii_lowercase
 
 import pytest
-from _4_group_anagrams import group_anagrams, group_anagrams_redo
+from _4_group_anagrams import (
+    group_anagrams,
+    group_anagrams_count,
+    group_anagrams_redo,
+)
 
 
 def normalize(groups):
@@ -11,7 +15,9 @@ def normalize(groups):
     return sorted(sorted(group) for group in groups)
 
 
-@pytest.mark.parametrize("func", [group_anagrams, group_anagrams_redo])
+@pytest.mark.parametrize(
+    "func", [group_anagrams, group_anagrams_redo, group_anagrams_count]
+)
 @pytest.mark.parametrize(
     "strs, expected",
     [
