@@ -60,3 +60,20 @@ def group_anagrams_redo(strs: list[str]) -> list[list[str]]:
 
 
 # Redo (2026-12-08): `set` loses the letter counts, so it can't be the key
+
+
+# Written by Claude: same hash map, but the key is the letter count
+# Complexity: time O(n * k), space O(n * k)
+def group_anagrams_count(strs: list[str]) -> list[list[str]]:
+    groups = {}
+    for word in strs:
+        counts = [0] * 26  # one slot per letter
+        for letter in word:
+            counts[ord(letter) - ord("a")] += 1
+        key = tuple(counts)  # freeze it: lists can't be keys
+        if key in groups:
+            groups[key].append(word)
+        else:
+            groups[key] = [word]
+
+    return list(groups.values())
