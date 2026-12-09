@@ -1,8 +1,10 @@
 import pytest
-from _6_valid_palindrome import is_palindrome, is_palindrome_regex
+from _6_valid_palindrome import is_palindrome, is_palindrome_redo, is_palindrome_regex
 
 
-@pytest.mark.parametrize("func", [is_palindrome, is_palindrome_regex])
+@pytest.mark.parametrize(
+    "func", [is_palindrome, is_palindrome_regex, is_palindrome_redo]
+)
 @pytest.mark.parametrize(
     "s, expected",
     [

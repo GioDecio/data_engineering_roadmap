@@ -68,3 +68,21 @@ def is_palindrome_regex(s: str) -> bool:
 # Pattern: two pointers, skipping non-valid characters
 # Mistakes: s.lower() on the whole string inside the loop (O(n^2))
 # Complexity: time O(n), space O(1)
+
+
+def is_palindrome_redo(s: str) -> bool:
+    left, right = 0, len(s) - 1
+    pattern = re.compile("[0-9A-Za-z]")
+    while left <= right:
+        if not re.match(pattern, s[left]):
+            left += 1
+            continue
+        if not re.match(pattern, s[right]):
+            right -= 1
+            continue
+        if s[left].lower() != s[right].lower():
+            return False
+        left += 1
+        right -= 1
+
+    return True
