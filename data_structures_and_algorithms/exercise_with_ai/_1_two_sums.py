@@ -65,6 +65,3 @@ def two_sums_dict_redo(nums: list, target: int):
             return [i, seen[diff]]
         else:
             seen[n] = i
-
-
-print(two_sums_dict_redo([3, 3], 6))
