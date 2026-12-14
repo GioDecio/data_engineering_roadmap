@@ -38,3 +38,21 @@ def most_water_container(heights: list) -> int:
 # Pattern: two pointers (from both ends towards the middle)
 # Mistakes: separate ifs instead of elif; kept the last area instead of the best one
 # Complexity: time O(n), space O(1)
+
+
+def most_water_container_redo(heights: list) -> int:
+
+    left, right = 0, len(heights) - 1
+    best = 0
+    while left < right:
+        area = (right - left) * min(heights[left], heights[right])
+        best = max(best, area)
+        if heights[left] >= heights[right]:
+            right -= 1
+        else:
+            left += 1
+
+    return best
+
+
+# Redo (2026-12-14): compared with the current area instead of best, so the max was lost
