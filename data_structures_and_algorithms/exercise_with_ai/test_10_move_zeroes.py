@@ -3,12 +3,18 @@ from _10_move_zeroes import (
     move_zeroes_brute_force,
     move_zeroes_double_pointer,
     move_zeroes_redo,
+    move_zeroes_redo2,
 )
 
 
 @pytest.mark.parametrize(
     "func",
-    [move_zeroes_brute_force, move_zeroes_double_pointer, move_zeroes_redo],
+    [
+        move_zeroes_brute_force,
+        move_zeroes_double_pointer,
+        move_zeroes_redo,
+        move_zeroes_redo2,
+    ],
 )
 @pytest.mark.parametrize(
     "nums, expected",

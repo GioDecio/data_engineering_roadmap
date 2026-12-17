@@ -51,3 +51,16 @@ def move_zeroes_redo(nums: list[int]) -> None:
             if nums[read] != nums[write]:
                 nums[read], nums[write] = nums[write], nums[read]
             write += 1
+
+
+def move_zeroes_redo2(nums: list[int]) -> None:
+    read, write = 0, 1
+    while write < len(nums):
+        if nums[read] != 0:
+            read += 1
+        else:
+            if nums[read] != nums[write]:
+                nums[read], nums[write] = nums[write], nums[read]
+                read += 1
+
+        write += 1
