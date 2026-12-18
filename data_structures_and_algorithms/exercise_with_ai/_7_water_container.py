@@ -34,12 +34,6 @@ def most_water_container(heights: list) -> int:
     return best
 
 
-# Log (2026-12-07)
-# Pattern: two pointers (from both ends towards the middle)
-# Mistakes: separate ifs instead of elif; kept the last area instead of the best one
-# Complexity: time O(n), space O(1)
-
-
 def most_water_container_redo(heights: list) -> int:
 
     left, right = 0, len(heights) - 1

@@ -215,15 +215,3 @@ def test_max_area_input_is_not_modified():
 # ---------------------------------------------------------------------------
 # Notes
 # ---------------------------------------------------------------------------
-# Log (2026-12-12)
-# Result: blank mind (brain fog, not timer anxiety); neither solved alone in 45 min,
-#   both solved after time with guiding questions.
-# Problem 1, max profit
-#   Pattern: sliding window, two pointers moving the same way (buy, sell)
-#   Mistakes: converging pointers at first; left += 1 instead of buy = sell
-#   Complexity: time O(n), space O(1)
-# Problem 2, max area
-#   Pattern: two pointers converging, move the shorter line
-#   Mistakes: right = len (IndexError); equal heights -> infinite loop;
-#     area used the taller line; moved the taller pointer
-#   Complexity: time O(n), space O(1)

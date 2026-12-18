@@ -47,12 +47,6 @@ def two_sum_sorted(numbers: list[int], target: int) -> list[int]:
             return [left + 1, right + 1]
 
 
-# Log (2026-12-05)
-# Pattern: two pointers (from both ends towards the middle)
-# Mistakes: left and right reassigned inside the loop, losing each move
-# Complexity: time O(n), space O(1)
-
-
 def two_sums_ii_redo(numbers: list, target: int) -> list[int, int]:
     left, right = 0, len(numbers) - 1
 

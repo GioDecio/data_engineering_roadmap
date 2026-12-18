@@ -45,3 +45,5 @@ Newest at the bottom. "Alone" = no hints at all.
 |---|---|---|---|---|
 | 17 Dec 2026 | Move Zeroes | 50 min | no | needed help |
 | 17 Dec 2026 | Binary search | not logged | no | hints: loop not moving, `<` vs `<=` |
+| 18 Dec 2026 | Valid Anagram | 10 min | yes | day 1 of 2; solved is_palindrome first (statement read too fast) |
+| 18 Dec 2026 | Contains Duplicate | 5 min | yes | day 1 of 2; said space O(1), it is O(n) |

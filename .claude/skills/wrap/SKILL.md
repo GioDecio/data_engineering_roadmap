@@ -22,13 +22,17 @@ file contents stay in English.
 - If any fail: say which ones, and ask whether to commit anyway. Don't fix code.
 
 ## 3. Write the log
-- Coding day: append to the bottom of the exercise file, as comments:
+- Coding day: add an entry to
+  `data_structures_and_algorithms/exercise_with_ai/log.md` (never in the
+  exercise file), newest first, under today's `## YYYY-MM-DD` heading:
   ```
-  # Log (YYYY-MM-DD)
-  # Pattern: ...
-  # Mistakes: ...
-  # Complexity: time ..., space ...
+  ### <Problem> (LC <n>): [_N_name.py](_N_name.py)
+  - **Time:** ... min, alone / with hints
+  - **Pattern:** ...
+  - **Mistakes:** ...
+  - **Complexity:** time ..., space ...
   ```
+  If today's entry is already there, don't write it twice.
   Use what was said in the session. If pattern or complexity weren't discussed,
   ask him for them: don't invent them. A redo gets a one-line log only if
   something new came up.
@@ -47,7 +51,7 @@ file contents stay in English.
 
 ## 5. Commit
 - Commit directly on `main` (allowed in this repo).
-- Stage only today's exercise/test files and `context/` changes. Never stage
+- Stage only today's exercise/test files, `log.md` and `context/` changes. Never stage
   `CLAUDE.md`, `.claude/settings.local.json`, `.env` or `scratch/`.
 - Message: conventional prefix, e.g. `feat: solve <problem>` or
   `docs: log <date> quiz`, plus the attribution lines required by the session.

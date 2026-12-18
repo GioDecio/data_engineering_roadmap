@@ -40,12 +40,6 @@ def group_anagrams(strs: list[str]) -> list[list[str]]:
     return [v for v in _dict.values()]
 
 
-# Log (2026-12-04)
-# Pattern: hash map with a canonical key (group by signature)
-# Mistakes: variable assigned inside the `if` but also used in the `else`
-# Complexity: time O(n * k log k), space O(n * k)
-
-
 def group_anagrams_redo(strs: list[str]) -> list[list[str]]:
 
     _dict = {}

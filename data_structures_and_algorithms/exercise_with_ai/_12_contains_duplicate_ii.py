@@ -50,12 +50,3 @@ def contains_nearby_duplicate_set(nums: list[int], k: int) -> bool:
 
 
 print(contains_nearby_duplicate_set([3, 2, 4, 4], 1))
-
-
-# Log (2026-12-16)
-# Pattern: fixed-size sliding window with a hash set (also: hash map of last index).
-# Mistakes: returned on the first duplicate even when too far; kept the first
-#   index instead of the latest; set version: nums.index() (first occurrence,
-#   O(n) in loop), seen.pop() removes a random item, removed the position i-k
-#   instead of the value nums[i-k].
-# Complexity: time O(n) both; space O(n) dict, O(k) set window.

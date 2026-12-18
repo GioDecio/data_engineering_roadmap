@@ -34,6 +34,14 @@ docstrings and file contents stay in English.
 - Time targets (Easy < 20 min, Medium < 40 min) are measured in the test only.
 - Aptitude quizzes stay timed on any day.
 
+### Exercise log
+- All exercise logs live in `data_structures_and_algorithms/exercise_with_ai/log.md`
+  (newest first: time, alone or not, pattern, mistakes, complexity), not in the
+  solution files.
+- Read it before choosing or starting an exercise: look for mistakes that repeat
+  and bring them up at the right moment, as a question.
+- Add an entry there when a problem is finished.
+
 ### How to work through a problem
 1. Ask for the approach before saying anything.
 2. Find exactly where the reasoning breaks down (often comprehension, not

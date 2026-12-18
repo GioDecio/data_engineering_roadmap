@@ -37,13 +37,6 @@ def move_zeroes_double_pointer(nums: list[int]) -> None:
             write += 1
 
 
-# Log (2026-12-11)
-# Pattern: two pointers, same direction (read/write, fast & slow); brute force first.
-# Mistakes: brute force lost the order (zero check outside the inner loop); in the
-#   two-pointer version moved write on a zero instead of on a non-zero.
-# Complexity: brute force time O(n^2), space O(1); two pointers time O(n), space O(1).
-
-
 def move_zeroes_redo(nums: list[int]) -> None:
     write = 0
     for read in range(len(nums)):

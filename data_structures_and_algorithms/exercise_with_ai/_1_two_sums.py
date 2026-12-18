@@ -34,17 +34,6 @@ def two_sums_with_dict(nums: list[int], target: int) -> list:
             seen[n] = i
 
 
-# Log: complexity
-# | Operation                  | How often   | Set version               | Dict version         |
-# |----------------------------|-------------|---------------------------|----------------------|
-# | for over the list          | n steps     | O(n)                      | O(n)                 |
-# | diff in seen               | every step  | O(1) each, O(n) in total  | O(1) each, O(n) total|
-# | store n                    | every step  | O(1) each, O(n) in total  | O(1) each, O(n) total|
-# | find the second index      | once        | nums.index(diff): O(n)    | seen[diff]: O(1)     |
-# | Total time                 |             | O(n) (about two passes)   | O(n) (one pass)      |
-# | Space                      |             | O(n)                      | O(n)                 |
-
-
 def two_sums_set_redo(nums: list, target: int):
 
     seen = set()

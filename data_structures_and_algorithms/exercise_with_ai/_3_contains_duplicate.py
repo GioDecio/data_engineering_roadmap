@@ -36,9 +36,3 @@ def contains_duplicate(nums: list[int]) -> bool:
 
 nums = [1, 2, 3, 1]
 print(contains_duplicate(nums))
-
-
-# Log (2026-12-01)
-# Pattern: hash set, "have I already seen it?" (membership only, no value needed).
-# Mistakes: none blocking; used index i only to read nums[i] (iterate values instead).
-# Complexity: time O(n); space O(n), values can all be distinct (unlike 26 letters).

@@ -42,9 +42,3 @@ def max_profit_see_window(prices: list[int]) -> int:
         right += 1
 
     return max_profit
-
-
-# Log (2026-12-10)
-# Pattern: sliding window (left = buy day, right = sell day, same direction, one pass)
-# Mistakes: left += 1 instead of left = right when a new lowest price appears
-# Complexity: time O(n), space O(1)

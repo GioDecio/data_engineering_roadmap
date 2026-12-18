@@ -76,11 +76,3 @@ def valid_anagram_redo(s, t):
             return False
 
     return True
-
-
-# Log (2026-11-30)
-# Pattern: hash map as a counter (value = how many times), vs Two Sum (value = index).
-# Mistakes: started with a palindrome check (read the statement first); "char in t"
-#   ignored counts ("aab" vs "abb"); redundant "if" right after a return.
-# Complexity: time O(n); space O(1), at most 26 keys (O(k) with any Unicode).
-#   One-dict version: equal lengths + count never below zero => all counts end at 0.

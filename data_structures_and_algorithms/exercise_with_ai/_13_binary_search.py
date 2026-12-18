@@ -15,9 +15,3 @@ def binary_search(nums: list, n: int) -> bool:
 
 
 print(binary_search([1, 3], 2))
-
-
-# Log (2026-12-17)
-# Pattern: binary search (halve the range each step)
-# Mistakes: left = mid_idx never moved (infinite loop); `left < right` skipped the last element
-# Complexity: time O(log n), space O(1)

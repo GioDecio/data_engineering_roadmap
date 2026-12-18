@@ -58,15 +58,3 @@ def three_sum(nums: list[int]) -> list[list[int]]:
         left += 1
 
     return out
-
-
-# Log (2026-12-08)
-# 1. Sort the numbers.
-# 2. Fix the first one, and look for the opposite sum with the other two.
-# 3. Two fingers at the ends of the rest: sum too big, move the right one;
-#    too small, move the left one.
-# 4. Do not repeat: skip equal values, for both the first and the second.
-# Pattern: sort + two pointers
-# Mistakes: `continue` without moving the pointer (infinite loop); `if` instead
-#   of `while` to skip duplicates
-# Complexity: time O(n^2), space: to review
